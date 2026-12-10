@@ -110,7 +110,7 @@ async def publish_and_notify_node(state: Dict[str, Any]) -> Dict[str, Any]:
     is_weekly = bool(state.get("target_sectors") or state.get("sector_summaries"))
     report_type = "weekly" if is_weekly else "daily"
     approved = bool(state.get("quality_approved", False))
-    today_str = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    today_str = datetime.now().strftime("%Y-%m-%d")
     base_title = state.get("report_title") or (
         f"{state.get('week_label') or today_str} 주간 섹터 리포트"
         if is_weekly
@@ -141,7 +141,7 @@ async def publish_and_notify_node(state: Dict[str, Any]) -> Dict[str, Any]:
 
     pipeline_label = "주간보고서" if is_weekly else "일간보고서"
     result_label = "성공" if approved else "부분실패"
-    job_tag = datetime.now(timezone.utc).strftime("%Y%m%d_%H%M")
+    job_tag = datetime.now().strftime("%Y%m%d_%H%M")
     await notion_client.log_run(
         job_name=f"{'Weekly' if is_weekly else 'Daily'}_Brief_{job_tag}",
         pipeline=pipeline_label,

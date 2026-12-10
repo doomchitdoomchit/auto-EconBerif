@@ -23,7 +23,7 @@ async def extract_metadata_node(state: IngestState) -> Dict[str, Any]:
     structured_llm = get_fast_llm().with_structured_output(CleanedNewsSchema)
     cleaned: List[Dict[str, Any]] = []
     errors: List[str] = []
-    today_str = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    today_str = datetime.now().strftime("%Y-%m-%d")
 
     for item in raw_items:
         title = item.get("title", "")
